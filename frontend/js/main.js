@@ -240,6 +240,19 @@ function showNotification(message, type = 'info') {
         setTimeout(() => notification.remove(), 300);
     }, 5000);
 }
+const API = "https://pdfeditor-backend.onrender.com";
+async function uploadPDF(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await fetch(`${API}/api/pdf/upload`, {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await response.json();
+  console.log(data);
+}
 
 // Export for use in other files
 if (typeof module !== 'undefined' && module.exports) {
