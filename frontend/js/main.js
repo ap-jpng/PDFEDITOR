@@ -240,7 +240,7 @@ function showNotification(message, type = 'info') {
         setTimeout(() => notification.remove(), 300);
     }, 5000);
 }
-const API = "https://pdfeditor-backend.onrender.com";
+const API = "https://pdfeditor-kyu6.onrender.com";
 async function uploadPDF(file) {
   const formData = new FormData();
   formData.append("file", file);
