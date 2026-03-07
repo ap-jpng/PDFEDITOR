@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFElevate - All-in-One PDF Tools | Merge, Split, Convert PDFs for Free</title>
+    <meta name="description" content="Free online PDF tools to merge, split, compress, convert, and enhance your PDF documents. All-in-one PDF solution like iLovePDF.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <div class="logo">
+                        <i class="fas fa-file-pdf"></i>
+                        <span class="logo-text">PDFElevate</span>
+                    </div>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#all-tools" class="nav-link">All Tools</a></li>
+                    <li class="nav-item"><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                    <li class="nav-item"><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn-login">Log In</button>
+                    <button class="btn-signup">Sign Up Free</button>
+                </div>
+
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Your All-in-One PDF Solution</h1>
+                <p class="hero-subtitle">Merge, split, compress, convert, and enhance PDFs with our easy-to-use tools. 100% Free.</p>
+                
+                <div class="hero-search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="What do you want to do with your PDF?" id="toolSearch">
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10M+</span>
+                        <span class="stat-label">Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50M+</span>
+                        <span class="stat-label">PDFs Processed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Tools Section -->
+    <section class="quick-tools">
+        <div class="container">
+            <h2 class="section-title">Most Popular Tools</h2>
+            <div class="tools-grid" id="quick-tools-grid">
+                <!-- Quick tools will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- All Tools Section -->
+    <section class="all-tools" id="all-tools">
+        <div class="container">
+            <h2 class="section-title">All PDF Tools</h2>
+            <div class="tools-categories">
+                <div class="category" id="convert-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-exchange-alt"></i>
+                        Convert To PDF
+                    </h3>
+                    <div class="tools-list">
+                        <!-- Convert tools will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="category" id="convert-from-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-file-export"></i>
+                        Convert From PDF
+                    </h3>
+                    <div class="tools-list">
+                        <!-- Convert from tools will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="category" id="edit-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-edit"></i>
+                        Edit PDF
+                    </h3>
+                    <div class="tools-list">
+                        <!-- Edit tools will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="category" id="enhance-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-magic"></i>
+                        Enhance & Optimize
+                    </h3>
+                    <div class="tools-list">
+                        <!-- Enhance tools will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalToolTitle">Process PDF</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="upload-zone" id="uploadZone">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h4>Drop your files here</h4>
+                    <p>or</p>
+                    <button class="btn-primary" id="selectFilesBtn">Select Files</button>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;">
+                </div>
+                
+                <div class="selected-files" id="selectedFiles" style="display: none;">
+                    <h4>Selected Files</h4>
+                    <div class="file-list" id="fileList"></div>
+                    <div class="upload-actions">
+                        <button class="btn-secondary" id="addMoreFiles">Add More Files</button>
+                        <button class="btn-primary" id="processFiles">Process Files</button>
+                    </div>
+                </div>
+
+                <div class="processing" id="processingSection" style="display: none;">
+                    <div class="processing-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <h4>Processing your files...</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="download-section" id="downloadSection" style="display: none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4>Your files are ready!</h4>
+                    <button class="btn-download" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </button>
+                    <div class="additional-actions">
+                        <button class="btn-outline" id="saveToDrive">
+                            <i class="fab fa-google-drive"></i>
+                            Save to Google Drive
+                        </button>
+                        <button class="btn-outline" id="newOperation">
+                            <i class="fas fa-redo"></i>
+                            New Operation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Select Tool</h3>
+                    <p>Choose from our wide range of PDF tools</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Files</h3>
+                    <p>Drag & drop or select your PDF files</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Process</h3>
+                    <p>Our system will process your files securely</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Download</h3>
+                    <p>Get your processed files instantly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose PDFElevate?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Secure</h3>
+                    <p>Your files are automatically deleted after processing. We respect your privacy.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast Processing</h3>
+                    <p>Optimized algorithms for quick PDF processing without quality loss.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Cloud-Based</h3>
+                    <p>No installation required. Works on all devices with a browser.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Unlimited Usage</h3>
+                    <p>Free forever with no limitations on file size or number of operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PDFElevate</span>
+                    </div>
+                    <p>Your all-in-one PDF solution. Free, fast, and secure.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>PDF Tools</h4>
+                    <ul>
+                        <li><a href="#">Merge PDF</a></li>
+                        <li><a href="#">Split PDF</a></li>
+                        <li><a href="#">Compress PDF</a></li>
+                        <li><a href="#">Convert PDF</a></li>
+                        <li><a href="#">Edit PDF</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 PDFElevate(Likhitha A P). All rights reserved. Made with ❤️ for the community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/file-upload.js"></script>
+</body>
+</html>
